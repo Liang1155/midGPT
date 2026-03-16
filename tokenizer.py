@@ -1,3 +1,4 @@
+"""
 import torch
 class CharTokenizer:
     def __init__(self,chars):
@@ -10,4 +11,16 @@ class CharTokenizer:
 
     def decode(self,l):
         return ''.join([self.itos[i] for i in l])
+"""
 
+import tiktoken
+class BPETokenizer:
+    def __init__(self):
+        self.encoder = tiktoken.get_encoding("gpt2")
+        self.vocab_size = self.encoder.n_vocab
+
+    def encode(self, s):
+        return self.encoder.encode(s)
+
+    def decode(self, l):
+        return self.encoder.decode(l)

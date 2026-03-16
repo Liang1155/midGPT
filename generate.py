@@ -2,16 +2,15 @@ import torch
 import torch.nn.functional as F
 
 from model import Transformer
-from tokenizer import CharTokenizer
+from tokenizer import BPETokenizer
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
 
-chars = torch.load("chars.pt")
 
-tokenizer = CharTokenizer(chars)
+tokenizer = BPETokenizer()
 
 model = Transformer(
-    tgt_vocab_size=len(chars)
+    tgt_vocab_size=tokenizer.vocab_size
 ).to(device)
 
 model.load_state_dict(torch.load("model.pt",map_location=device))

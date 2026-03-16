@@ -1,7 +1,7 @@
 import torch
 from model import Transformer
 from dataset import get_batch
-from tokenizer import CharTokenizer
+from tokenizer import BPETokenizer
 import os
 
 # 下面三条都是我去找的加速方法
@@ -21,18 +21,16 @@ for file in os.listdir(data_dir):
 text = "\n".join(texts)
 print(len(text))
 
-chars = sorted(list(set(text)))
-torch.save(chars,"chars.pt")
 
-tokenizer = CharTokenizer(chars)
+tokenizer = BPETokenizer()
 
-data = torch.tensor(tokenizer.encode(text))
+data = torch.tensor(tokenizer.encode(text),dtype=torch.long)
 
 model = Transformer(
-    tgt_vocab_size=len(chars)
+    tgt_vocab_size=tokenizer.vocab_size
 ).to(device)
 
-optimizer = torch.optim.AdamW(model.parameters(),lr=3e-3)
+optimizer = torch.optim.AdamW(model.parameters(),lr=3e-4)
 criterion = torch.nn.CrossEntropyLoss()
 
 block_size = 128
