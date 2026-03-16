@@ -159,13 +159,12 @@ class Transformer(nn.Module):
     def make_tgt_mask(self, tgt, pad_idx=0):
 
         tgt_len = tgt.size(1)
-        pad_mask = (tgt != pad_idx).unsqueeze(1).unsqueeze(2)  # [batch, 1, 1, tgt_len]
 
         # 下三角矩阵：位置 i 只能看到 0..i
         causal_mask = torch.tril(torch.ones(tgt_len, tgt_len, device=tgt.device)).bool()
         causal_mask = causal_mask.unsqueeze(0).unsqueeze(0)    # [1, 1, tgt_len, tgt_len]
 
-        return pad_mask & causal_mask
+        return causal_mask
 
     def forward(self, tgt, pad_idx=0):
 
